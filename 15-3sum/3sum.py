@@ -1,23 +1,38 @@
 class Solution(object):
     def threeSum(self, nums):
-        i=0
-        left=i+1
-        right=len(nums)-1
         nums.sort()
-        temp=set()
-        for i in range(len(nums)-2):
-            left = i + 1
-            right = len(nums)-1
+        a = []
 
-            while left<right:
-                sum1=nums[i]+nums[left]+nums[right]
-                if sum1==0:
-                    temp.add((nums[i],nums[left],nums[right]))
-                    left+=1
-                    right-=1
-                elif sum1<0:
-                    left+=1
+        for i in range(len(nums)):
+
+            # Skip duplicate first elements
+            if i > 0 and nums[i] == nums[i-1]:
+                continue
+
+            l = i + 1
+            r = len(nums) - 1
+
+            while l < r:
+                sum1 = nums[i] + nums[l] + nums[r]
+
+                if sum1 > 0:
+                    r -= 1
+
+                elif sum1 < 0:
+                    l += 1
+
                 else:
-                    right-=1
-        return [list(x) for x in temp]
-            
+                    a.append([nums[i], nums[l], nums[r]])
+
+                    l += 1
+                    r -= 1
+
+                    # Skip duplicate left elements
+                    while l < r and nums[l] == nums[l-1]:
+                        l += 1
+
+                    # Skip duplicate right elements
+                    while l < r and nums[r] == nums[r+1]:
+                        r -= 1
+
+        return a
